@@ -23,7 +23,7 @@ Once the configuration is set up it is really simple to run it - simply take the
 Once the command is executed it is possible to run 
 `./utility -f file`(can be run with -m flag to supply sha512) to output how to build a file or run `./utility -b file` to build an environment where it is possible to build a file. 
 
-With this functionality it is possible to rebuild any file given that you still have the recipy after months of work!
+With this functionality it is possible to rebuild any file given that you still have the recipe after months of work!
 
 
 
