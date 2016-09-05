@@ -16,7 +16,35 @@ Normally, code should build no problem, but if something happens - make sure to 
 
 ![Buildphase](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/build.png)
 
-As the use example the test cases from [gnuplot demos](http://gnuplot.sourceforge.net/demo/binary.html) were chosen.
+# Simple example
+
+As the use example the test cases from [gnuplot demos](http://gnuplot.sourceforge.net/demo/binary.html) were chosen due to their simplicity. There are a couple of small scripts that generate rather simple graphs. 
+There are different ways to make use of the utility, but we advise to put it into the lowest level of the execution chain and build programs in out of small executable, such that the files can be rebuilt efficiently. Also, we advise to stack the utility on multiple layers and use regex to forbid the program to follow the files themselfs. Now, we will show the examples of the program running at different layers.
+
+There is a folder called gnus with gnuplot scripts inside of it:
+![GNUS](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/gnus.png)
+
+Note, that simple.8.gnu is dependent on 3 other files - 1.dat, 2.dat, 3.dat;
+
+## Lowest level
+`for f in gnus/*.gnu; do ./utility.out gnuplot $f; done`
+The script should produce no output, but should generate 8 files. simple.n.png, where n ranges from 1-8.
+Now, if were wondering how a particular graph was generated we could simply run 
+`./utility.out -f simple.1.png` to show the information that is stored in the recipe. 
+![Simple 1 recipe information](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/test_simple1.png)
+
+Or we could run `./utility -b simple.1.png` to build an environment that is going to contains all the files needed to generate the same graph.
+![Simple building environment](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple_b.png)
+
+The script tells you the information about the location of the replicated environment. In out case it is located in the /tmp/saint-lication.OSQXYz/ . The folder structure of the output environment duplicates that of the original, but only contains the necessary files.
+
+![Simple B Tree](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple_b_tree.png)
+
+
+## Higher level
+`./utility.out for f in gnus/*.gnu; do gnuplot $f; done`
+
+
 
 
 
