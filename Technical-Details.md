@@ -41,5 +41,16 @@ For each of the listed above syscalls a call back is invoked and the stack conte
 ## Communicator
 Communicator has the methods that are invoked given the sanitized data. The reason for those methods to be externalized is the fact that it is possible to change the methods to support network communication. Alongside with that, communicator is responsible for writing the recipe into the file system.
 
+Communicator replies to the events in the following manner:
+- On reads it assumes that the process is dependent on a file
+- On write it assumes that the outfile depends on the current executable
+
+and keeps all of the file versions open/close in the folder specified in the config file.
+All of the file versions are being saved in the folder and are referenced by the recipes that are located in another folder. The recepies themselfs contain the information in the line-by-line form and look in the following manner:
+"outfilename"
+"original folder"
+"command executed"
+"dependency-filename read-sha512 written-sha512 permissions"
 
 
+All of the information is then cross referenced with the files that are stored in the fd and the user is asked if he is willing to check build a file or simply copy it over.
