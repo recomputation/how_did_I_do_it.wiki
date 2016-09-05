@@ -13,7 +13,12 @@ In order to do that we need to find out the dependence of the program in the run
 
 ## How to use it?
 
-There are two types of objects in the utility - the recipes and files.  Recipes contain the information used for environment reconstruction and files have the contents of the files used. The files are named by SHA512 hash and are located in the folder set in the config file.  
+The utility keeps its configuration in the ~/.sarrrc 
+The example for the file format is available [here](https://github.com/recomputation/how_did_I_do_it/blob/master/sarrrc_example), also, one is created by default when make is invoked with -f [Makefile](https://github.com/recomputation/how_did_I_do_it/blob/master/utility/Makefile).
+
+There are two types of objects in the utility - the recipes and files.  Recipes contain the information used for environment reconstruction and files have the contents of the files used. The files are named by SHA512 hash and are located in the folder.
+
+
 
 
 
