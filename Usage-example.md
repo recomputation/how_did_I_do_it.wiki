@@ -52,7 +52,7 @@ Similarly to the previous example, the environment is built by using the -b flag
 ![Simple 8 b flag](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_b.png)
 
 The output folder structure is the following:
-![Simple 8 tree(https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_tree.png)
+![Simple 8 tree](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_tree.png)
 
 ## Higher level
 `./utility.out for f in gnus/*.gnu; do gnuplot $f; done`
