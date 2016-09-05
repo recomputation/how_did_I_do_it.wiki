@@ -11,6 +11,10 @@ There are multiple software utilities that give similar sort of functionality (e
 
 In order to do that we need to find out the dependence of the program in the run-time. We have chosen to make use of [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html) interface - ptrace allows one process to observe/control the execution of another process. The idea is, given that a particular executable can only get information from the files/sockets (currently only files are supported) and thus we can deduce what the executable is dependent on. Given the dependency information it is possible to rebuild the environment for the particular executable. 
 
+## How to use it?
+
+There are two types of objects in the utility - the recipes and files.  Recipes contain the information used for environment reconstruction and files have the contents of the files used. The files are named by SHA512 hash and are located in the folder set in the config file.  
+
 
 
 
