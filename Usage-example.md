@@ -55,7 +55,13 @@ The output folder structure is the following:
 ![Simple 8 tree](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_tree.png)
 
 ## Higher level
-`./utility.out for f in gnus/*.gnu; do gnuplot $f; done`
+Similarly to the above, one could put the utility at the higher level:
+`./utility.out ./run`
+with 
+`for f in gnus/*.gnu; do gnuplot $f; done` in the run.sh file
+
+The same files are going to be produced, but now if one was to find out the information about a single picture, he would find the information how to build them in batches.
+![Higher level simples](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/higher_simples.png)
 
 
 
