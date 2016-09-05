@@ -33,6 +33,7 @@ Now, if were wondering how a particular graph was generated we could simply run
 `./utility.out -f simple.1.png` to show the information that is stored in the recipe. 
 ![Simple 1 recipe information](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/test_simple1.png)
 
+### Single dependency
 Or we could run `./utility -b simple.1.png` to build an environment that is going to contains all the files needed to generate the same graph.
 ![Simple building environment](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple_b.png)
 
@@ -40,6 +41,18 @@ The script tells you the information about the location of the replicated enviro
 
 ![Simple B Tree](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple_b_tree.png)
 
+### Multiple Dependencies
+In case of simple.1.gnu there was only a single dependency - the generation script itself and one might have thought that that is the reason why it was so simple to generate the environment, however, it is as simple as that for the multiple files as well. Lets have a look at the simple.8.gnu that is based upon 3 dat files.
+
+Information is shown in the following picture:
+![Simple 8 f flag](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_f.png)
+
+Similarly to the previous example, the environment is built by using the -b flag.
+
+![Simple 8 b flag](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_b.png)
+
+The output folder structure is the following:
+![Simple 8 tree(https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/simple8_tree.png)
 
 ## Higher level
 `./utility.out for f in gnus/*.gnu; do gnuplot $f; done`
