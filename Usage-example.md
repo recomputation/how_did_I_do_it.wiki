@@ -63,7 +63,9 @@ with
 The same files are going to be produced, but now if one was to find out the information about a single picture, he would find the information how to build them in batches.
 ![Higher level simples](https://github.com/recomputation/how_did_I_do_it/blob/master/test-example/images/higher_simples.png)
 
+## Using the utility at different levels
 
+One could get the most out of the utility by using it at different levels eg.
+`./utility.out ./run.sh`, when run.sh is `for f in gnus/*.gnu; do ./utility.out gnuplot $f; done` .
 
-
-
+The 
