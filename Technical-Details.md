@@ -47,10 +47,10 @@ Communicator replies to the events in the following manner:
 
 and keeps all of the file versions open/close in the folder specified in the config file.
 All of the file versions are being saved in the folder and are referenced by the recipes that are located in another folder. The recepies themselfs contain the information in the line-by-line form and look in the following manner:
-"outfilename"
-"original folder"
-"command executed"
-"dependency-filename read-sha512 written-sha512 permissions"
+- "outfilename"
+- "original folder"
+- "command executed"
+- "dependency-filename read-sha512 written-sha512 permissions"
 
 
 All of the information is then cross referenced with the files that are stored in the fd and the user is asked if he is willing to check build a file or simply copy it over.
