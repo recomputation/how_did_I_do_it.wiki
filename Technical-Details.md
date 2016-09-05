@@ -36,6 +36,10 @@ For the particular syscalls there are particular call-back methods are defined, 
 - **SYS_chdir**: Change of the current working directory
 - **SYS_dup2**: Redirect of a particular stream
 
-For each of the listed above syscalls a call back is invoked and the stack contents get checked. The information gets inputed into the internal data-structure. 
+For each of the listed above syscalls a call back is invoked and the stack contents get checked. The information gets put into the internal data-structure. All of the listed above callback functions internally sanitize the data from the stack and invoke the callback methods defined in the - [communicator.cpp](https://github.com/recomputation/how_did_I_do_it/blob/master/utility/src/communicator.cpp)
+
+## Communicator
+Communicator has the methods that are invoked given the sanitized data. The reason for those methods to be externalized is the fact that it is possible to change the methods to support network communication. Alongside with that, communicator is responsible for writing the recipe into the file system.
+
 
 
