@@ -7,7 +7,7 @@ Particularly that reason has inspired the project. Research work involves a lot 
 ## What is it like? How does it work?
 The idea behind the project is similar to the idea of the functions in the functional languages: a particular function always produces the same output given the same input. A particular executable is going to produce the same output given that the environment is the same!
 
-There are multiple software utilities that give similar sort of functionality (e.g. [recipy](https://github.com/recipy/recipy)), but in our case we wanted to create something that can be used regardless of the languages used and would not require us to supply a list of dependencies manually for each particular program. 
+There are multiple software utilities that give similar sort of functionality (e.g. [recipy](https://github.com/recipy/recipy)), but in our case we wanted to create something that can be used regardless of the languages used and would not require us to supply a list of dependencies manually for each particular program. Also, one of the requirements was that the utility is not going to require the external db dependencies, but is going to be based on the file system. 
 
 In order to do that we need to find out the dependence of the program in the run-time. We have chosen to make use of [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html) interface - ptrace allows one process to observe/control the execution of another process. The idea is, given that a particular executable can only get information from the files/sockets (currently only files are supported) and thus we can deduce what the executable is dependent on. Given the dependency information it is possible to rebuild the environment for the particular executable. 
 
