@@ -65,7 +65,4 @@ The same files are going to be produced, but now if one was to find out the info
 
 ## Using the utility at different levels
 
-One could get the most out of the utility by using it at different levels eg.
-`./utility.out ./run.sh`, when run.sh is `for f in gnus/*.gnu; do ./utility.out gnuplot $f; done` .
-
-The 
+Unfortunately, due to the ptrace implementation it is impossible to make use of the ptrace interface at different levels. E.g. by using `./utility.out ./run.sh`, when run.sh is `for f in gnus/*.gnu; do ./utility.out gnuplot $f; done` .
